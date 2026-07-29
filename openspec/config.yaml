@@ -1,0 +1,91 @@
+schema: spec-driven
+strict_tdd: true
+
+context: |
+  Tech stack: Flutter 3.38.9 stable with Dart 3.10.8 and Material widgets.
+  Targets: iOS and Android mobile applications.
+  Architecture: Minimal feature-first Flutter shell with app/, core/, and features/reading_card/ boundaries. lib/main.dart is the Provider composition root.
+  Dependencies: Flutter SDK, cupertino_icons, provider, share_plus, and test-only share_plus_platform_interface; no persistence or backend libraries yet.
+  Testing: flutter_test with unit, widget, and golden tests for the reading-card MVP; no integration or E2E suite.
+  Quality: flutter_lints 6.0.0 through flutter analyze; dart format for formatting.
+  Environment: iOS simulator builds work; Android builds are blocked because the Android SDK is unavailable.
+  Persistence: OpenSpec file artifacts under openspec/.
+
+workflow:
+  execution_mode: interactive
+  artifact_store: openspec
+  chained_pr_strategy: ask-always
+  review_budget_lines: 400
+
+testing:
+  detected: 2026-07-27
+  strict_tdd: true
+  strict_tdd_source: test-runner-fallback
+  strict_tdd_rationale: No explicit marker existed; Strict TDD defaults to enabled because flutter_test is available.
+  runner: flutter_test
+  commands:
+    test: flutter test
+    coverage: flutter test --coverage
+    analyze: flutter analyze
+    format_check: dart format --output=none --set-exit-if-changed .
+    build: flutter build ios --simulator
+  layers:
+    unit:
+      available: true
+      tool: flutter_test
+    widget:
+      available: true
+      tool: flutter_test
+    integration:
+      available: false
+      tool: null
+    e2e:
+      available: false
+      tool: null
+  coverage:
+    available: true
+    threshold: 0
+  quality:
+    linter:
+      available: true
+      tool: flutter_lints 6.0.0
+      command: flutter analyze
+    type_checker:
+      available: true
+      tool: Dart analyzer
+      command: flutter analyze
+    formatter:
+      available: true
+      tool: dart format
+      command: dart format --output=none --set-exit-if-changed .
+
+rules:
+  proposal:
+    - State product impact, scope boundaries, and rollback considerations.
+  specs:
+    - Use RFC 2119 keywords for normative requirements.
+    - Express acceptance scenarios with Given/When/Then.
+  design:
+    - Preserve existing project conventions or explicitly justify a new architecture.
+    - Document significant decisions and platform constraints.
+  tasks:
+    - Group work by phase with hierarchical numbering.
+    - Keep implementation tasks independently testable and within the 400-line review budget when practical.
+    - Ask before planning chained pull requests.
+  apply:
+    tdd: true
+    test_command: flutter test
+    guidance:
+      - Use RED-GREEN-REFACTOR for behavior changes.
+      - Keep tests in the same work unit as production changes.
+      - Run analysis and format checks before completion.
+  verify:
+    test_command: flutter test
+    build_command: flutter build ios --simulator
+    coverage_command: flutter test --coverage
+    coverage_threshold: 0
+    guidance:
+      - Report unavailable platform checks explicitly; do not claim Android build verification without an Android SDK.
+  archive:
+    - Warn before merging destructive deltas.
+    - Preserve archived changes as an immutable audit trail.
