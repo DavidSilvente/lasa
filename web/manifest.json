@@ -1,0 +1,12 @@
+{
+  "name": "Lasa",
+  "short_name": "Lasa",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FDF8F3",
+  "theme_color": "#6B4F4B",
+  "description": "Lasa — shareable reading achievement cards",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}
